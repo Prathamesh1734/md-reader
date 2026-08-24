@@ -1,26 +1,37 @@
-import { useRef, type ChangeEvent } from 'react'
-import type { MdFile } from '../lib/types'
+import { useRef, type ChangeEvent } from "react";
+import type { MdFile } from "../lib/types";
 
 interface SidebarProps {
-  files: MdFile[]
-  activeId: string | null
-  onSelect: (id: string) => void
-  onRemove: (id: string) => void
-  onAddFiles: (fileList: FileList) => void
+  files: MdFile[];
+  activeId: string | null;
+  onSelect: (id: string) => void;
+  onRemove: (id: string) => void;
+  onAddFiles: (fileList: FileList) => void;
 }
 
 function FileIcon() {
   return (
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" className="shrink-0">
+    <svg
+      width="15"
+      height="15"
+      viewBox="0 0 24 24"
+      fill="none"
+      className="shrink-0"
+    >
       <path
         d="M6 2h9l5 5v15a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1Z"
         stroke="currentColor"
         strokeWidth="1.6"
         strokeLinejoin="round"
       />
-      <path d="M14 2v6h6" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
+      <path
+        d="M14 2v6h6"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
     </svg>
-  )
+  );
 }
 
 function CloseIcon() {
@@ -33,7 +44,7 @@ function CloseIcon() {
         strokeLinecap="round"
       />
     </svg>
-  )
+  );
 }
 
 export function Sidebar({
@@ -43,12 +54,12 @@ export function Sidebar({
   onRemove,
   onAddFiles,
 }: SidebarProps) {
-  const inputRef = useRef<HTMLInputElement>(null)
+  const inputRef = useRef<HTMLInputElement>(null);
 
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
-    if (e.target.files?.length) onAddFiles(e.target.files)
-    e.target.value = ''
-  }
+    if (e.target.files?.length) onAddFiles(e.target.files);
+    e.target.value = "";
+  };
 
   return (
     <aside className="flex h-full w-64 shrink-0 flex-col border-r border-[var(--border)] bg-[var(--bg-sidebar)]">
@@ -92,8 +103,8 @@ export function Sidebar({
                   onClick={() => onSelect(f.id)}
                   className={`group flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-left text-sm transition-colors cursor-pointer ${
                     f.id === activeId
-                      ? 'bg-[var(--bg-active)] text-[var(--text-heading)]'
-                      : 'text-[var(--text)] hover:bg-[var(--bg-hover)]'
+                      ? "bg-[var(--bg-active)] text-[var(--text-heading)]"
+                      : "text-[var(--text)] hover:bg-[var(--bg-hover)]"
                   }`}
                 >
                   <FileIcon />
@@ -102,8 +113,8 @@ export function Sidebar({
                     role="button"
                     tabIndex={0}
                     onClick={(e) => {
-                      e.stopPropagation()
-                      onRemove(f.id)
+                      e.stopPropagation();
+                      onRemove(f.id);
                     }}
                     className="shrink-0 rounded p-0.5 text-[var(--text-muted)] opacity-0 hover:bg-[var(--border)] group-hover:opacity-100"
                   >
@@ -116,5 +127,5 @@ export function Sidebar({
         )}
       </div>
     </aside>
-  )
+  );
 }
